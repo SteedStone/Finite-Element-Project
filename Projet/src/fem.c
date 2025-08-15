@@ -1255,62 +1255,62 @@ void femBandSystemAssemble(femBandSystem *myBandSystem,
     int *mapX, int *mapY, int nLoc)
 {
     
-int i, j;
-int currRow, currCol;
-int localSize = 2 * nLoc; // deux degrés de liberté par noeud local
+    int i, j;
+    int currRow, currCol;
+    int localSize = 2 * nLoc; // deux degrés de liberté par noeud local
 
-// Assemblage de la matrice de raideur (stiffness matrix)
-for (i = 0; i < nLoc; i++)
-{
-// Bloc X-X
-currRow = mapX[i];
-for (j = 0; j < nLoc; j++)
-{
-currCol = mapX[j];
-if (currRow <= currCol)
-{
-// La case (2*i,2*j) dans Aloc correspond au bloc X-X
-myBandSystem->A[currRow][currCol] += Aloc[(2 * i) * localSize + (2 * j)];
-}
-}
-// Bloc X-Y
-currRow = mapX[i];
-for (j = 0; j < nLoc; j++)
-{
-currCol = mapY[j];
-if (currRow <= currCol)
-{
-// La case (2*i,2*j+1) dans Aloc correspond au bloc X-Y
-myBandSystem->A[currRow][currCol] += Aloc[(2 * i) * localSize + (2 * j + 1)];
-}
-}
-// Bloc Y-X
-currRow = mapY[i];
-for (j = 0; j < nLoc; j++)
-{
-currCol = mapX[j];
-if (currRow <= currCol)
-{
-// La case (2*i+1,2*j) dans Aloc correspond au bloc Y-X
-myBandSystem->A[currRow][currCol] += Aloc[(2 * i + 1) * localSize + (2 * j)];
-}
-}
-// Bloc Y-Y
-currRow = mapY[i];
-for (j = 0; j < nLoc; j++)
-{
-currCol = mapY[j];
-if (currRow <= currCol)
-{
-// La case (2*i+1,2*j+1) dans Aloc correspond au bloc Y-Y
-myBandSystem->A[currRow][currCol] += Aloc[(2 * i + 1) * localSize + (2 * j + 1)];
-}
-}
+    // Assemblage de la matrice de raideur (stiffness matrix)
+    for (i = 0; i < nLoc; i++)
+    {
+        // Bloc X-X
+        currRow = mapX[i];
+        for (j = 0; j < nLoc; j++)
+        {
+            currCol = mapX[j];
+            if (currRow <= currCol)
+            {
+            // La case (2*i,2*j) dans Aloc correspond au bloc X-X
+            myBandSystem->A[currRow][currCol] += Aloc[(2 * i) * localSize + (2 * j)];
+            }
+        }
+        // Bloc X-Y
+        currRow = mapX[i];
+        for (j = 0; j < nLoc; j++)
+        {
+            currCol = mapY[j];
+            if (currRow <= currCol)
+            {
+            // La case (2*i,2*j+1) dans Aloc correspond au bloc X-Y
+            myBandSystem->A[currRow][currCol] += Aloc[(2 * i) * localSize + (2 * j + 1)];
+            }
+        }
+        // Bloc Y-X
+        currRow = mapY[i];
+        for (j = 0; j < nLoc; j++)
+        {
+            currCol = mapX[j];
+            if (currRow <= currCol)
+            {
+            // La case (2*i+1,2*j) dans Aloc correspond au bloc Y-X
+            myBandSystem->A[currRow][currCol] += Aloc[(2 * i + 1) * localSize + (2 * j)];
+            }
+        }
+        // Bloc Y-Y
+        currRow = mapY[i];
+        for (j = 0; j < nLoc; j++)
+        {
+            currCol = mapY[j];
+            if (currRow <= currCol)
+            {
+            // La case (2*i+1,2*j+1) dans Aloc correspond au bloc Y-Y
+            myBandSystem->A[currRow][currCol] += Aloc[(2 * i + 1) * localSize + (2 * j + 1)];
+            }
+        }
 
-// Assemblage du vecteur second membre
-myBandSystem->B[ mapX[i] ] += Bloc[2 * i];
-myBandSystem->B[ mapY[i] ] += Bloc[2 * i + 1];
-}
+        // Assemblage du vecteur second membre
+        myBandSystem->B[ mapX[i] ] += Bloc[2 * i];
+        myBandSystem->B[ mapY[i] ] += Bloc[2 * i + 1];
+    }
 }
 
 
@@ -1674,7 +1674,8 @@ double *femIterativeSolverEliminate(femIterativeSolver *mySolver)
  /* ======================================================================
     6. RENUMÉROTATION DU MAILLAGE
     ====================================================================== */
-    #ifndef NORENUMBER
+    #ifndef NO
+    
     double *positionMeshNodes;
     int comparPositionNode(const void *a, const void *b) {
         const int *nodePos_a = (const int *)a;
